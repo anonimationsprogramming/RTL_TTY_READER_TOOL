@@ -1,0 +1,25 @@
+#include "rtl.h"
+#include "../encoder/encoder.h"
+#include "../decoder/decoder.h"
+
+#include <cstdint>
+
+
+std::string RTL::rtl(const std::string& filename)
+{
+
+  Decoding d;
+  auto codes = d.decoder(filename);
+
+  Encoding e;
+  auto output = e.encoder(codes);
+
+  std::string switcher;
+
+  for(size_t i = output.size(); i > 0; i--)
+  {
+    switcher.push_back(output[i]);
+  }
+
+  return switcher;
+}

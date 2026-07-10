@@ -1,0 +1,12 @@
+#pragma once
+
+#include <vector>
+#include <string>
+
+class Decoding
+{
+  public:
+    std::vector<uint32_t> decoder(const std::string& filename);
+
+
+};
